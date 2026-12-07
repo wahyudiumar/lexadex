@@ -22,10 +22,10 @@ export function NavbarDesktop() {
 
         <ul className="flex gap-x-10">
           <li>
-            <Link href={``}>Home</Link>
+            <Link href={`/`}>Home</Link>
           </li>
           <li>
-            <Link href={``}>Update</Link>
+            <Link href={`/updates`}>Update</Link>
           </li>
           <li>
             <Link href={``}>Rangking</Link>

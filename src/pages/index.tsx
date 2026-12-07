@@ -1,8 +1,6 @@
 import Head from "next/head";
 import Link from "next/link";
 
-import { FooterComponent } from "@components/FooterComponent";
-
 import { CarouselCompletedSeries } from "@components/home/CarouselCompletedSeries";
 import { CarouselNewSeries } from "@components/home/CarouselNewSeries";
 import { CardUpdateComics } from "@components/home/CardUpdateComics";
@@ -16,7 +14,7 @@ export default function HomePage() {
       <Head>
         <title>Welcome to Lexadex is Comic Application the Popular</title>
       </Head>
-      <main className="">
+      <main>
         <div className="flex items-center ">
           <HeroComponent />
         </div>
@@ -64,8 +62,6 @@ export default function HomePage() {
             <CarouselCompletedSeries />
           </div>
         </div>
-
-        <FooterComponent />
       </main>
     </>
   );
