@@ -10,7 +10,7 @@ export function CardUpdate({
   chapter,
 }: DataKomik) {
   return (
-    <Link href="" className="flex items-start gap-x-5" key={id}>
+    <Link href={`/browse/${id}`} className="flex items-start gap-x-5" key={id}>
       <div className="relative rounded-lg w-56 h-56">
         <Image src={images} alt={name} className="rounded-lg" fill />
       </div>

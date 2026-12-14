@@ -31,7 +31,7 @@ export default function UpdatesPage() {
         <title>Updates Komik Terbaru</title>
       </Head>
 
-      <div className="mt-32 px-5 sm:px-20 xl:px-32 mb-20">
+      <main className="mt-32 px-5 sm:px-20 xl:px-32 mb-20">
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-x-8 gap-y-8">
           {currentUpdates.map((item) => (
             <CardUpdate
@@ -49,7 +49,7 @@ export default function UpdatesPage() {
         <div className="mt-8">
           <PaginationUpdate currentPage={currentPage} totalPages={totalPages} />
         </div>
-      </div>
+      </main>
     </>
   );
 }
