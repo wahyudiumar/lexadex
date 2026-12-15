@@ -11,6 +11,7 @@ export default function BrowseIDPage() {
   const router = useRouter();
   const { browseID } = router.query;
 
+  if (!router.isReady) return null;
   const dataKomikID = dataKomik.find((item) => item.id === Number(browseID));
 
   return (
@@ -19,11 +20,17 @@ export default function BrowseIDPage() {
         <title>{dataKomikID?.name}</title>
       </Head>
 
-      <main className="mt-32 px-5 sm:px-20 xl:px-32 mb-20 flex">
-        <ComicDetailDesktop />
+      <main className="mt-32 px-5 sm:px-20 xl:px-32 mb-20 flex gap-x-7">
+        <ComicDetailDesktop
+          name={dataKomikID?.name}
+          images={dataKomikID?.images}
+        />
 
-        <div>
-          <InfoComicDesktop />
+        <div className="w-full">
+          <InfoComicDesktop
+            name={dataKomikID?.name}
+            description={dataKomikID?.description}
+          />
         </div>
       </main>
     </>

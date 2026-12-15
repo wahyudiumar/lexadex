@@ -1,13 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
 
-export function ComicDetailDesktop() {
+export function ComicDetailDesktop({ name = "", images = "" }) {
   return (
-    <div className="w-[373px]">
+    <div className="w-[550px]">
       <div className="relative h-[530px] w-full">
         <Image
-          src="https://mangadex.org/covers/547b5366-e71a-400d-b48e-7d4447ac1cf3/5317a9fc-7d54-4279-9b6d-44d530cd83a9.jpg"
-          alt=""
+          src={images}
+          alt={name}
           className="rounded-xl object-contain md:object-fill"
           fill
         />
