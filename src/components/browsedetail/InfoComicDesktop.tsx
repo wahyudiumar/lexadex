@@ -6,7 +6,7 @@ export function InfoComicDesktop({ name = "", description = "" }) {
   const [showMore, setShowMore] = useState(false);
 
   return (
-    <div className="bg-neutral-100 dark:bg-neutral-800 p-6 rounded-lg">
+    <div className="bg-white dark:bg-neutral-800 p-6 rounded-lg">
       <div>
         <h2 className="text-2xl font-semibold">{name}</h2>
         <div className="my-3 flex gap-x-3">
