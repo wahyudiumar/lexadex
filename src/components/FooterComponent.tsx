@@ -9,7 +9,7 @@ export function FooterComponent() {
   const { resolvedTheme } = useTheme();
 
   return (
-    <footer className="bg-neutral-200 dark:bg-neutral-800 min-h-20 mx-auto flex flex-col items-center py-10 w-full">
+    <footer className="bg-white border border-neutral-300 dark:border-neutral-700 dark:bg-neutral-800 min-h-20 mx-auto flex flex-col items-center py-10 w-full">
       {resolvedTheme === "dark" ? (
         <Image
           src={LogoLightImage}
