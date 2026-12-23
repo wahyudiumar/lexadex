@@ -1,21 +1,16 @@
 import Image from "next/image";
 import Link from "next/link";
 
-export function CardUpdateComics() {
+export function CardUpdateComics({ id = 0, name = "", images = "" }) {
   return (
     <>
-      <Link href="" className="w-full">
+      <Link href={`browse/${id}`} className="w-full">
         <div className="relative w-full h-64">
-          <Image
-            src={`https://mangadex.org/covers/d2d0b8ea-4dfc-4d72-b584-5b26380f9bed/3ac79714-ef69-4274-a018-75a31c76fca8.png`}
-            alt="Title Image"
-            className="rounded-md"
-            fill
-          />
+          <Image src={images} alt={name} className="rounded-md" fill />
         </div>
         <div className="mt-2 text-center">
           <h4 className="font-bold dark:text-neutral-300">
-            Koori no Jouheki (Book Version)
+            {name.length > 30 ? name.substring(0, 30) + "..." : name}
           </h4>
 
           <div className="text-start flex flex-col-reverse mt-3 gap-y-2">

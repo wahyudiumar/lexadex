@@ -1,0 +1,45 @@
+import Image from "next/image";
+import Link from "next/link";
+
+import { ComicValueComponent } from "./ComicValueComponent";
+
+export function ComicDetailDesktop({ name = "", images = "" }) {
+  return (
+    <div className="w-[550px]">
+      <div className="relative h-[530px] w-full">
+        <Image
+          src={images}
+          alt={name}
+          className="rounded-xl object-contain md:object-fill"
+          fill
+        />
+      </div>
+
+      <ComicValueComponent />
+
+      <div className="mt-3 grid grid-cols-2 gap-x-4">
+        <div className="py-2 px-2 border border-neutral-300 dark:border-neutral-700 rounded-md">
+          <label className="text-sm text-neutral-600 dark:text-neutral-400">
+            Status
+          </label>
+          <h5 className="font-bold text-yellow-500">ONGOING</h5>
+        </div>
+        <div className="py-2 px-2 border border-neutral-300 dark:border-neutral-700 rounded-md">
+          <label className="text-sm text-neutral-600 dark:text-neutral-400">
+            Format
+          </label>
+          <h5 className="font-bold text-yellow-500">MANHWA</h5>
+        </div>
+      </div>
+
+      <div className="mt-3">
+        <Link
+          href=""
+          className="text-xs py-1 px-2 rounded-sm border border-neutral-400 dark:text-neutral-300"
+        >
+          Action
+        </Link>
+      </div>
+    </div>
+  );
+}

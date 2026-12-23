@@ -1,7 +1,7 @@
 import Head from "next/head";
 import Link from "next/link";
 
-import { FooterComponent } from "@components/FooterComponent";
+import { dataKomik } from "@datas/dataKomik";
 
 import { CarouselCompletedSeries } from "@components/home/CarouselCompletedSeries";
 import { CarouselNewSeries } from "@components/home/CarouselNewSeries";
@@ -16,7 +16,7 @@ export default function HomePage() {
       <Head>
         <title>Welcome to Lexadex is Comic Application the Popular</title>
       </Head>
-      <main className="">
+      <main>
         <div className="flex items-center ">
           <HeroComponent />
         </div>
@@ -28,8 +28,13 @@ export default function HomePage() {
             Update Comics
           </h2>
           <div className="mt-6 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-7 gap-x-4 gap-y-6">
-            {Array.from({ length: 10 }, (_, index) => (
-              <CardUpdateComics key={index} />
+            {dataKomik.map((komik, komikINDEX) => (
+              <CardUpdateComics
+                key={`${komik.id}${komikINDEX}`}
+                id={komik.id}
+                name={komik.name}
+                images={komik.images}
+              />
             ))}
           </div>
 
@@ -64,8 +69,6 @@ export default function HomePage() {
             <CarouselCompletedSeries />
           </div>
         </div>
-
-        <FooterComponent />
       </main>
     </>
   );

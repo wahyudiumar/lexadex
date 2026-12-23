@@ -18,6 +18,8 @@
       "@hooks/*": ["./src/hooks/*"],
       "@components/*": ["./src/components/*"],
       "@shadcn/*": ["./src/components/shadcn/*"],
+      "@datas/*": ["./src/datas/*"],
+      "@type/*": ["./src/types/*"],
       "@public/*": ["./public/*"]
     }
   },
