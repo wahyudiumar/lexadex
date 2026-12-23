@@ -1,9 +1,12 @@
 import { useState } from "react";
+import { useResize } from "@hooks/useResize";
 
 import { ChevronDownIcon } from "lucide-react";
 
 export function InfoComicDesktop({ name = "", description = "" }) {
   const [showMore, setShowMore] = useState(false);
+
+  const resize = useResize();
 
   return (
     <div className="bg-transparent sm:bg-white sm:border border-neutral-300 dark:border-neutral-700 sm:dark:bg-neutral-800 sm:p-6 rounded-lg mb-8 sm:mb-0 mt-6 lg:mt-0">
@@ -17,6 +20,31 @@ export function InfoComicDesktop({ name = "", description = "" }) {
             NEW
           </span>
         </div>
+        {resize === null
+          ? null
+          : resize < 1024 && (
+              <div className="mb-3 flex flex-wrap gap-2">
+                {Array.from({ length: 7 }, (_, index) => (
+                  <>
+                    {resize === null
+                      ? null
+                      : resize < 640 && (
+                          <span className="text-xs bg-neutral-300 dark:bg-neutral-800  dark:border-neutral-700 px-2 py-1 rounded">
+                            genre {index + 1}
+                          </span>
+                        )}
+
+                    {resize === null
+                      ? null
+                      : resize > 640 && (
+                          <span className="text-xs bg-neutral-300 dark:bg-neutral-900  dark:border-neutral-700 px-2 py-1 rounded">
+                            genre {index + 1}
+                          </span>
+                        )}
+                  </>
+                ))}
+              </div>
+            )}
         <p className="text-neutral-600 dark:text-neutral-300">
           {description.length > 100
             ? !showMore

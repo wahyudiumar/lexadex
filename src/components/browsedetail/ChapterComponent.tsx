@@ -2,24 +2,19 @@ import Link from "next/link";
 
 import { EyeIcon } from "lucide-react";
 
-export function ChapterComponent({
-  comicID = 0,
-  chapters = 0,
-  titleChapter = "",
-  views = 0,
-}) {
+export function ChapterComponent({ comicID = 0, chapters = 0, views = 0 }) {
   return (
     <Link
       href={`./${comicID}/chapter/${chapters}`}
       className="flex items-center justify-between px-4 py-4"
     >
       <div className="flex items-center gap-x-3">
-        <p className="">Ch.{chapters}</p>
-        <h6>
+        <h4 className="">Chapter {chapters}</h4>
+        {/* <h6>
           {titleChapter.length > 50
             ? titleChapter.substring(0, 50) + "..."
             : titleChapter}
-        </h6>
+        </h6> */}
       </div>
 
       <div className="flex items-center text-sm gap-x-6">

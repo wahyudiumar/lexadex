@@ -10,10 +10,11 @@ import { dataChapters } from "@datas/dataChapters";
 
 import { ChapterComponent } from "@components/browsedetail/ChapterComponent";
 import { ComicValueComponent } from "@components/browsedetail/ComicValueComponent";
-// import { CompositeListContextValue } from "@base-ui/react/internals/composite";
 // import { ComicDetailPopupMobile } from "@components/browsedetail/ComicDetailPopupMobile";
 import { ComicDetailDesktop } from "@components/browsedetail/ComicDetailDesktop";
 import { InfoComicDesktop } from "@components/browsedetail/InfoComicDesktop";
+
+import { BookmarkMinusIcon, ListIcon } from "lucide-react";
 
 export default function BrowseIDPage() {
   const resize = useResize();
@@ -103,6 +104,19 @@ export default function BrowseIDPage() {
 
           {resize === null ? null : resize < 1024 && <ComicValueComponent />}
 
+          <div className="mt-8 w-full grid grid-cols-2 md:grid-cols-3 gap-4">
+            <button className="w-full bg-orange-500 text-neutral-50 font-semibold py-3 rounded-md flex items-center justify-center gap-x-2 col-span-2 md:col-span-1">
+              <BookmarkMinusIcon className="w-6 h-6" /> Bookmarks
+            </button>
+            <button className="w-full bg-neutral-900 dark:bg-white text-neutral-50 dark:text-neutral-900 font-semibold py-3 rounded-md flex items-center justify-center gap-x-2">
+              <BookmarkMinusIcon className="w-6 h-6" /> First Chapter
+            </button>
+            <button className="w-full bg-neutral-900 dark:bg-white text-neutral-50 dark:text-neutral-900 font-semibold py-3 rounded-md flex items-center justify-center gap-x-2">
+              <ListIcon className="w-6 h-6 fill-white dark:fill-neutral-900" />{" "}
+              Readlist
+            </button>
+          </div>
+
           <div className="sm:bg-white sm:border border-neutral-300 dark:border-neutral-700 sm:dark:bg-neutral-800 py-6 rounded-lg sm:mt-6">
             <div className="sm:px-4">
               <h4>Chapter {chapterArr.length}</h4>
@@ -122,7 +136,6 @@ export default function BrowseIDPage() {
                   <ChapterComponent
                     comicID={komikArr?.id}
                     chapters={chapter.chapter}
-                    titleChapter={chapter.titleChapter}
                     views={chapter.views}
                   />
                 </li>
