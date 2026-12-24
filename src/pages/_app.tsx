@@ -2,14 +2,11 @@ import "../styles/globals.css";
 import type { AppProps } from "next/app";
 import { ThemeProvider } from "@hooks/useDarkMode";
 import { useTheme } from "next-themes";
+import { useEffect, useState } from "react";
 import { useResize } from "@hooks/useResize";
 
 import { NavbarDesktop } from "@components/navbar/NavbarDesktop";
 import { NavbarMobile } from "@components/navbar/NavbarMobile";
-
-import { useEffect, useState } from "react";
-
-import { NavbarComponent } from "@components/navbar/NavbarComponent";
 import { NavbarBottom } from "@components/navbar/NavbarBottom";
 import { FooterComponent } from "@components/FooterComponent";
 
@@ -43,7 +40,7 @@ export default function App({ Component, pageProps }: AppProps) {
           <NavbarMobile />
         )}
       </header>
-      <NavbarComponent />
+
       <Component {...pageProps} />
 
       <FooterComponent />
