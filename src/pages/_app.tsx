@@ -1,12 +1,11 @@
 import "../styles/globals.css";
 import type { AppProps } from "next/app";
 import { ThemeProvider } from "@hooks/useDarkMode";
+import { useEffect, useState } from "react";
 import { useResize } from "@hooks/useResize";
 
-import { useEffect, useState } from "react";
-
-import { NavbarComponent } from "@components/navbar/NavbarComponent";
-import { NavbarBottom } from "@components/navbar/NavbarBottom";
+import { NavbarComponent } from "@components/Navbar/NavbarComponent";
+import { NavbarBottom } from "@components/Navbar/NavbarBottom";
 import { FooterComponent } from "@components/FooterComponent";
 
 export default function App({ Component, pageProps }: AppProps) {
