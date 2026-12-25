@@ -11,13 +11,18 @@ export function CardUpdate({
 }: DataKomik) {
   return (
     <Link href={`/browse/${id}`} className="flex items-start gap-x-5" key={id}>
-      <div className="relative rounded-lg w-56 h-56">
-        <Image src={images} alt={name} className="rounded-lg" fill />
+      <div className="relative rounded-lg min-w-40 sm:min-w-40 md:min-w-40 h-56">
+        <Image
+          src={images}
+          alt={name}
+          className="rounded-lg lg:object-fill"
+          fill
+        />
       </div>
 
-      <div className="w-80">
-        <h6 className="text-base font-bold">
-          {name.length > 40 ? name.slice(0, 40) + "..." : name}
+      <div className="w-full sm:w-96 min-w-0">
+        <h6 className="text-base font-bold leading-tight line-clamp-2">
+          {name}
         </h6>
         <div className=" mt-4 flex flex-col gap-y-2">
           {chapter.map((chapters) => (
@@ -28,9 +33,6 @@ export function CardUpdate({
             >
               <div className="flex text-xs relative gap-x-0.5">
                 <p>Chapter {chapters}</p>
-                {/* <span className="text-[10px] -mt-1 font-semibold text-yellow-500">
-                UP
-              </span> */}
               </div>
               <p className="text-xs">9 hours</p>
             </Link>

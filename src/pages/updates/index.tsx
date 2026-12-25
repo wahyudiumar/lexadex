@@ -31,8 +31,8 @@ export default function UpdatesPage() {
         <title>Updates Komik Terbaru</title>
       </Head>
 
-      <main className="mt-32 px-5 sm:px-20 xl:px-32 mb-20">
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-x-8 gap-y-8">
+      <main className="mt-32 px-5 md:px-20 xl:px-32 mb-20">
+        <div className="w-full grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-x-8 gap-y-8">
           {currentUpdates.map((item) => (
             <CardUpdate
               key={item.id}

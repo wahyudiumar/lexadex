@@ -10,7 +10,7 @@ export function NavbarComponent() {
 
   return (
     <header
-      className={`w-full fixed shadow-sm border-b-0 top-0 h-20 z-50 ${resolvedTheme === "dark" ? "bg-[#121212]" : "bg-white"}`}
+      className={`w-full fixed shadow-sm border-b-0 top-0 h-20 z-50 ${resolvedTheme === "dark" ? "bg-black" : "bg-white"}`}
     >
       {resize === null ? null : resize > 1024 ? (
         <NavbarDesktop />
